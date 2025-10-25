@@ -1,0 +1,49 @@
+# Configuración del patrón Outbox
+app:
+  outbox:
+    # Tamaño del lote para procesamiento de eventos
+    batch-size: 50
+    
+    # Frecuencia de procesamiento (ms)
+    processing-rate: 5000
+    
+    # Retraso inicial antes del primer procesamiento (ms)
+    initial-delay: 10000
+    
+    # Reintentos de procesamiento
+    max-retry-attempts: 3
+    retry-delay: 5000
+    
+    # Retención de eventos
+    retention-days: 30
+    cleanup-time: "01:00"
+    
+    # Habilitar/deshabilitar
+    enabled: true
+    cleanup-enabled: true
+
+# Configuración de métricas para monitoreo
+management:
+  metrics:
+    enable:
+      jvm: true
+      system: true
+      logback: true
+    distribution:
+      percentiles-histogram:
+        outbox.events.processing.time: true
+    web:
+      server:
+        request:
+          autotime:
+            enabled: true
+            percentiles: 0.5,0.75,0.9,0.95,0.99
+
+# Configuración de logs para seguimiento de eventos
+logging:
+  level:
+    com.campusconnect.portaldocente.application.event.OutboxEventPublisher: DEBUG
+    com.campusconnect.portaldocente.application.service.OutboxServiceImpl: DEBUG
+    com.campusconnect.portaldocente.infrastructure.adapters.messaging: DEBUG
+    org.springframework.retry: INFO
+    org.springframework.scheduling: INFO
